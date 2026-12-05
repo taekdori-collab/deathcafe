@@ -142,6 +142,10 @@ def head(title, desc, path, image=None, kind="article", jsonld=None):
 <link rel="stylesheet" href="assets/style.css">
 <style>{page_styles()}
   a.back{{text-decoration:none;}}
+  .selfcta{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:20px 22px;}}
+  @media (max-width:640px){{.selfcta{{grid-template-columns:1fr;}}}}
+  .selfcta strong{{display:block;font-family:'Noto Serif KR',serif;font-size:1.08rem;margin:4px 0 6px;}}
+  .selfcta p{{margin:0;color:var(--text-soft);font-size:.92rem;}}
 </style>
 </head>
 <body>
@@ -165,6 +169,25 @@ def abs_url(u):
 
 
 # ---------------------------------------------------------------- 자료실
+# 자료 하단 자가진단 안내: 분야(f)별 한 줄
+CHECK_LINES = [
+    "죽음을 생각해 본 지금, 나는 삶의 마지막을 얼마나 준비하고 있을까요?",
+    "떠나보냄과 슬픔을 읽고 난 지금, 내 마음의 준비는 어디쯤일까요?",
+    "연명의료와 생애말기를 읽고 난 지금, 내 뜻은 얼마나 정리되어 있을까요?",
+    "죽음준비를 읽고 난 지금, 나는 무엇부터 시작하면 좋을까요?",
+]
+
+
+def check_cta(x, f):
+    line = CHECK_LINES[f] if 0 <= f < len(CHECK_LINES) else CHECK_LINES[0]
+    return ('<aside class="selfcta" aria-label="웰다잉 준비도 자가진단"><div>'
+            '<span class="eyebrow">3분 · 12문항 자가진단</span>'
+            '<strong>%s</strong>'
+            '<p>네 영역 점수와 오늘 가족에게 건넬 질문 하나를 알려드립니다. 답변은 저장되지 않습니다.</p></div>'
+            '<a class="btn btn-primary" id="checkCta" href="check.html?from=%s">내 웰다잉 준비도 확인하기</a></aside>'
+            % (esc(line), esc(x["id"])))
+
+
 def item_page(x):
     f = int(x.get("f") or 0)
     field = FIELDS[f] if 0 <= f < len(FIELDS) else ""
@@ -206,6 +229,7 @@ def item_page(x):
             esc(x["link"]), esc(x.get("linkLabel") or "원문 보기"))
     if links:
         out.append('<div class="links">%s</div>' % links)
+    out.append(check_cta(x, f))
     n_cm = len(x.get("comments") or [])
     out.append('<button type="button" class="heart" id="like" aria-pressed="false" style="width:fit-content">'
                '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 4.3 2.3h1.8c.7-1.2 2.2-2.3 4.3-2.3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>'

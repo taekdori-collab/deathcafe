@@ -6,6 +6,8 @@
   var art=document.getElementById('libItem'); if(!art) return;
   var id=art.dataset.id, esc=DC.esc, x=null;
   var like=document.getElementById('like'), box=document.getElementById('comments');
+  var cta=document.getElementById('checkCta');
+  if(cta) cta.addEventListener('click',function(){try{if(window.gtag)gtag('event','lib_check_click',{item_id:id});}catch(e){}});
 
   function renderComments(){
     var cm=(x&&x.comments)||[];

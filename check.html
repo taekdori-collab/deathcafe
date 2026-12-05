@@ -132,7 +132,9 @@
   DC.chrome("check.html");
   var SITE="https://deathcafe.co.kr/check.html";
   var YT="https://www.youtube.com/@spiritcare139";
-  function ga(name,params){try{if(window.gtag)gtag('event',name,params||{});}catch(e){}}
+  /* 어디서 들어왔는지(자료실 글 id 등): check.html?from=lib018 */
+  var FROM=(function(){try{var v=new URLSearchParams(location.search).get("from")||"";return /^[\w-]{1,40}$/.test(v)?v:"";}catch(e){return "";}})();
+  function ga(name,params){params=params||{};if(FROM)params.from=FROM;try{if(window.gtag)gtag('event',name,params);}catch(e){}}
 
   var AREAS=[
    {name:"죽음 바라보기",f:1,lib:"자료실 · 왜 죽음학인가",
