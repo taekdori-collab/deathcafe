@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- Google Analytics (방문자 통계) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4SY5YWQJR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y4SY5YWQJR');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/">
+<title>죽음은 의학의 실패일까? 치료(cure)에서 돌봄(care)으로, 병원 임종의 현실 | 데스카페 웰다잉 자료실</title>
+<meta name="description" content="죽음을 의학의 실패로 여기면 죽음은 감춰집니다. 병원에서 생을 마치는 현실과 치료에서 돌봄·치유로 나아가는 관점을 정리했습니다.">
+<link rel="canonical" href="https://deathcafe.co.kr/library/lib022.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Death Cafe 데스카페">
+<meta property="og:title" content="죽음은 의학의 실패일까? 치료(cure)에서 돌봄(care)으로, 병원 임종의 현실 | 데스카페 웰다잉 자료실">
+<meta property="og:description" content="죽음을 의학의 실패로 여기면 죽음은 감춰집니다. 병원에서 생을 마치는 현실과 치료에서 돌봄·치유로 나아가는 관점을 정리했습니다.">
+<meta property="og:url" content="https://deathcafe.co.kr/library/lib022.html">
+<meta property="og:image" content="https://deathcafe.co.kr/assets/profile.jpg">
+<meta property="og:locale" content="ko_KR">
+<link rel="alternate" type="application/rss+xml" title="Death Cafe 데스카페" href="https://deathcafe.co.kr/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "죽음은 의학의 실패일까? 치료(cure)에서 돌봄(care)으로, 병원 임종의 현실", "description": "죽음을 의학의 실패로 여기면 죽음은 감춰집니다. 병원에서 생을 마치는 현실과 치료에서 돌봄·치유로 나아가는 관점을 정리했습니다.", "author": {"@type": "Person", "name": "차준택", "url": "https://deathcafe.co.kr/about.html"}, "publisher": {"@type": "Organization", "name": "Death Cafe 데스카페", "url": "https://deathcafe.co.kr/"}, "mainEntityOfPage": "https://deathcafe.co.kr/library/lib022.html", "inLanguage": "ko", "articleSection": "죽음과 죽어감", "datePublished": "2026-12-19"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .stack{display:flex;flex-direction:column;gap:28px;}
+  .fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);}
+  @media (max-width:640px){.fields{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .field-btn{font:inherit;text-align:left;background:transparent;border:0;border-right:1px solid var(--line);padding:14px 14px 12px;cursor:pointer;color:var(--text-soft);display:flex;flex-direction:column;gap:2px;}
+  .field-btn:last-child{border-right:0;}
+  @media (max-width:640px){.field-btn:nth-child(2n){border-right:0;}.field-btn:nth-child(-n+4){border-bottom:1px solid var(--line);}.field-btn.news-btn{grid-column:1/-1;}}
+  .field-btn .n{font-size:.72rem;font-weight:700;color:var(--text-faint);letter-spacing:.06em;}
+  .field-btn .t{font-family:'Noto Serif KR',serif;font-weight:600;font-size:.98rem;color:var(--text);line-height:1.4;}
+  .field-btn .c{margin-top:auto;padding-top:2px;font-size:.78rem;color:var(--text-faint);font-variant-numeric:tabular-nums;}
+  .field-btn[aria-pressed="true"]{background:var(--accent-soft);}
+  .field-btn[aria-pressed="true"] .n{color:var(--accent);}
+  .all-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:-14px;}
+  .all-row button.link{font:inherit;font-size:.84rem;background:none;border:0;color:var(--text-soft);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0;}
+  .types{display:flex;gap:6px;flex-wrap:wrap;}
+  .chip{font:inherit;font-size:.8rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text-soft);cursor:pointer;}
+  .chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text);}
+  .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+  .item{border-bottom:1px solid var(--line);}
+  .item .open{font:inherit;color:inherit;text-align:left;width:100%;background:none;border:0;cursor:pointer;padding:18px 4px;display:flex;flex-direction:column;gap:6px;text-decoration:none;}
+  .item .open:hover .ttl{color:var(--accent);}
+  .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--text-faint);}
+  .badge{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--surface-2);color:var(--text-soft);}
+  .badge.lec{background:var(--accent-soft);color:var(--accent);}
+  .ttl{font-family:'Noto Serif KR',serif;font-weight:600;font-size:1.06rem;}
+  .sum{font-size:.9rem;color:var(--text-soft);}
+  .stats{font-size:.8rem;color:var(--text-faint);font-variant-numeric:tabular-nums;}
+  .empty{padding:28px 4px;color:var(--text-faint);}
+  .detail{display:flex;flex-direction:column;gap:18px;padding-top:40px;}
+  .back{font:inherit;font-size:.88rem;background:none;border:0;color:var(--text-soft);cursor:pointer;padding:0;width:fit-content;}
+  .detail h1{font-size:clamp(1.4rem,3.5vw,1.9rem);}
+  .body{margin:0;}
+  .body p{margin:0 0 1em;line-height:1.85;}
+  .body p:last-child{margin-bottom:0;}
+  .body strong{font-weight:700;}
+  .body .hl{color:var(--accent);}
+  .slide{margin:0;}
+  .slide img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);}
+  .attach{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+  .attach .fn{font-weight:500;}
+  .links{display:flex;gap:10px;flex-wrap:wrap;}
+  .comments{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:14px;}
+  .comments h2{font-size:1rem;}
+  .cmt{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+  .cmt .who{font-size:.84rem;font-weight:700;}
+  .cmt .who span{font-weight:400;color:var(--text-faint);margin-left:8px;}
+  .cmt p{margin:0;font-size:.94rem;white-space:pre-wrap;}
+  .cform{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .cform textarea{grid-column:1 / -1;}
+  .cform .foot{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  /* 탭: 주제별 자료 | 웰다잉 뉴스 */
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:-6px;}
+  .tab{font:inherit;font-size:.95rem;font-weight:500;background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;margin-bottom:-1px;color:var(--text-soft);cursor:pointer;}
+  .tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent);font-weight:700;}
+  .news-intro{font-size:.92rem;color:var(--text-soft);margin:0;}
+  .issue-no{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--accent-soft);color:var(--accent);}
+  .draft-bar{background:var(--surface-2);border:1px dashed var(--accent);border-radius:10px;padding:12px 16px;font-size:.88rem;color:var(--text-soft);}
+  .lead{font-size:1rem;line-height:1.85;margin:0;color:var(--text);}
+  .news-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;counter-reset:nw;}
+  .news-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;}
+  .news-item h2{font-size:1.08rem;line-height:1.5;margin:0;}
+  .news-item h2::before{counter-increment:nw;content:counter(nw) ". ";color:var(--accent);}
+  .news-item .sm{margin:0;line-height:1.8;font-size:.95rem;}
+  .src{font-size:.82rem;color:var(--text-faint);}
+  .src a{color:var(--text-soft);}
+  .view{border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-size:.93rem;line-height:1.75;}
+  .view b{display:block;font-size:.76rem;letter-spacing:.06em;color:var(--accent);margin-bottom:2px;}
+  .note{font-size:.82rem;color:var(--text-faint);margin:0;}
+  /* 검색 */
+  .search{position:relative;display:flex;align-items:center;}
+  .search svg{position:absolute;left:14px;width:18px;height:18px;color:var(--text-faint);pointer-events:none;}
+  .search input{width:100%;padding:12px 44px 12px 42px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:1rem;-webkit-appearance:none;appearance:none;}
+  .search input::-webkit-search-cancel-button{display:none;}
+  .search input:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:transparent;}
+  .search .clear{position:absolute;right:6px;width:34px;height:34px;border-radius:999px;border:0;background:transparent;color:var(--text-faint);cursor:pointer;font:inherit;}
+  .search .clear:hover{background:var(--surface-2);color:var(--text);}
+  .result-line{margin:-6px 0 0;font-size:.88rem;color:var(--text-soft);}
+  .result-line b{color:var(--text);}
+  .snip{font-size:.86rem;color:var(--text-soft);line-height:1.7;border-left:2px solid var(--line);padding-left:10px;}
+  .snip .k{color:var(--text-faint);margin-right:4px;}
+  .more{display:flex;flex-direction:column;gap:8px;margin-top:-6px;}
+  .more p{margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.88rem;color:var(--text-soft);background:var(--surface-2);border-radius:10px;padding:10px 14px;}
+  .more button{font:inherit;font-size:.86rem;font-weight:700;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;}
+
+  a.back{text-decoration:none;}
+  .selfcta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:20px 22px;}
+  @media (max-width:640px){.selfcta{grid-template-columns:1fr;}}
+  .selfcta strong{display:block;font-family:'Noto Serif KR',serif;font-size:1.08rem;margin:4px 0 6px;}
+  .selfcta p{margin:0;color:var(--text-soft);font-size:.92rem;}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap narrow">
+<article class="detail" id="libItem" data-id="lib022">
+<a class="back" href="library.html">← 자료실 목록</a>
+<div class="meta"><span class="badge lec">강의자료</span><a href="library.html#f2" style="text-decoration:none">죽음과 죽어감</a><span>2026. 12. 19.</span></div>
+<h1>죽음은 의학의 실패일까? 치료(cure)에서 돌봄(care)으로, 병원 임종의 현실</h1>
+<div class="body"><p>병원 건물에 들어서면 한쪽에는 진료과 안내판이, 다른 한쪽에는 장례식장 안내 표지가 함께 걸려 있는 모습을 자주 봅니다. 생명을 살리는 곳과 죽음을 떠나보내는 곳이 한 건물에 있는 셈입니다. 그런데 정작 병원 안에서 죽음은 잘 이야기되지 않습니다. 왜 그럴까요?</p><p>근대 의학이 발전하면서 질병은 &#x27;고쳐야 할 대상&#x27;이 되었습니다. 감염병을 이겨 내고 수명이 늘어난 것은 분명 의학의 큰 성취입니다. 하지만 그만큼 &#x27;병을 고치지 못한 것&#x27;, 곧 사람이 죽는 것을 의학의 실패로 여기는 생각도 함께 자랐습니다. 실패는 감추고 싶은 법이어서, 죽음은 병원 안에서도 말하기 어려운 주제가 되었고 사회 전체에서도 금기처럼 밀려났습니다.</p><p>그 사이 죽음이 일어나는 자리도 바뀌었습니다. 예전에는 많은 사람이 집에서 가족 곁에서 숨을 거두었지만, 이제는 대부분 병원에서 삶을 마칩니다. 국민건강보험공단 건강보험연구원이 2023년에 세상을 떠난 장기요양 어르신 약 17만 명을 분석했더니 72.9%가 요양병원·종합병원 같은 의료기관에서 임종했고, 집에서 임종한 분은 14.7%였습니다. 같은 분석에서 돌봄을 받는 어르신의 67.5%는 집에서 임종하기를 바란다고 답했습니다. 바라는 마지막과 실제 마지막 사이에 큰 간격이 있는 것입니다.</p><p>그러나 죽음은 실패가 아닙니다. 태어난 모든 사람은 언젠가 죽고, 이는 의학이 아무리 발전해도 바뀌지 않는 삶의 일부입니다. 병을 더 고칠 수 없는 때가 와도 의료와 돌봄이 할 일은 끝나지 않습니다. 세계보건기구(WHO)는 완화의료를 생명을 위협하는 병을 앓는 환자와 가족의 삶의 질을 높이고, 통증뿐 아니라 심리적·사회적·영적 고통까지 일찍 살피고 덜어 주는 돌봄이라고 설명합니다. 같은 자료에 따르면 전 세계에서 완화의료가 필요한 사람 가운데 실제로 받는 사람은 약 14%에 그칩니다.</p><p>그래서 죽음학에서는 &#x27;치료(cure)에서 돌봄(care)으로&#x27;라는 말을 자주 씁니다. 치료가 질병을 향한다면 돌봄은 그 병을 앓는 사람을 향합니다. 그리고 돌봄이 깊어지면 몸이 낫지 않더라도 관계와 마음이 회복되는 치유(healing)에 이를 수 있습니다. 치유는 병이 아니라 한 사람의 삶 전체를 향합니다.</p><p>저는 아기가 태어날 때 온 가족이 모여 기뻐하듯, 삶을 마치는 순간도 가족이 함께 지키며 고마움을 나누는 시간이 될 수 있다면 좋겠다고 생각합니다. 죽음을 감출 실패가 아니라 함께 맞이할 삶의 마지막 장으로 바라볼 때, 우리는 남은 시간을 어떻게 보낼지 더 일찍, 더 솔직하게 이야기할 수 있을 것입니다. 구체적인 치료와 돌봄의 선택은 의료진과 충분히 상의하시기 바랍니다.</p><p>이 주제는 죽음학 2차시 「죽음과 죽어감」 강의에서 죽음을 대하는 현대 사회의 태도, 죽음과 죽어감의 차이와 함께 더 깊이 다룹니다.</p><p>여러분은 삶의 마지막을 어디에서, 누구와 함께 맞이하고 싶으신가요? 아래에 생각을 남겨 주세요.</p></div>
+<div class="links"><a class="btn btn-ghost" href="https://deathcafe.co.kr/library/lib016.html" target="_blank" rel="noopener">함께 읽기: 좋은 죽음이란 무엇일까? 한국인이 꼽은 &#x27;좋은 죽음&#x27;의 조건 ↗</a></div>
+<aside class="selfcta" aria-label="웰다잉 준비도 자가진단"><div><span class="eyebrow">3분 · 12문항 자가진단</span><strong>떠나보냄과 슬픔을 읽고 난 지금, 내 마음의 준비는 어디쯤일까요?</strong><p>네 영역 점수와 오늘 가족에게 건넬 질문 하나를 알려드립니다. 답변은 저장되지 않습니다.</p></div><a class="btn btn-primary" id="checkCta" href="check.html?from=lib022">내 웰다잉 준비도 확인하기</a></aside>
+<button type="button" class="heart" id="like" aria-pressed="false" style="width:fit-content"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 4.3 2.3h1.8c.7-1.2 2.2-2.3 4.3-2.3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>공감해요 <span>0</span></button>
+<section class="comments" id="comments"><h2>댓글 0</h2>
+</section>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>이 주제로 강의를 듣고 싶으신가요?</span><a class="btn btn-ghost btn-small" href="lecture.html">강의 신청</a></div>
+</article></main>
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+<script src="assets/item.js"></script>
+</body>
+</html>
