@@ -91,6 +91,15 @@
   .view{border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-size:.93rem;line-height:1.75;}
   .view b{display:block;font-size:.76rem;letter-spacing:.06em;color:var(--accent);margin-bottom:2px;}
   .note{font-size:.82rem;color:var(--text-faint);margin:0;}
+  /* 자가진단 안내, 109 안내 */
+  .selfcta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:20px 22px;}
+  @media (max-width:640px){.selfcta{grid-template-columns:1fr;}}
+  .selfcta strong{display:block;font-family:'Noto Serif KR',serif;font-size:1.08rem;margin:4px 0 6px;}
+  .selfcta p{margin:0;color:var(--text-soft);font-size:.92rem;}
+  .selfline{margin:0;font-size:.92rem;color:var(--text-soft);}
+  .selfline a{color:var(--accent);}
+  .carebox{margin:0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--focus);border-radius:12px;padding:16px 18px;line-height:1.7;}
+  .carebox a{font-weight:700;color:inherit;}
   /* 글 하단 유튜브·브런치 안내 */
   .channels{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 2px;display:flex;flex-direction:column;gap:4px;}
   .channels p{margin:0 0 4px;font-size:.92rem;color:var(--text-soft);}
@@ -116,10 +125,6 @@
   .more button{font:inherit;font-size:.86rem;font-weight:700;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;}
 
   a.back{text-decoration:none;}
-  .selfcta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:20px 22px;}
-  @media (max-width:640px){.selfcta{grid-template-columns:1fr;}}
-  .selfcta strong{display:block;font-family:'Noto Serif KR',serif;font-size:1.08rem;margin:4px 0 6px;}
-  .selfcta p{margin:0;color:var(--text-soft);font-size:.92rem;}
 </style>
 </head>
 <body>
