@@ -194,7 +194,24 @@ def site_config(key):
     return m.group(1) if m else ""
 
 
-def channels_box():
+RELATED_URL = re.compile(r"^https://(www\.youtube\.com/watch\?v=[\w-]{11}|brunch\.co\.kr/@ujuboygpqn/\d+)$")
+
+
+def related_link(r):
+    """글과 어울리는 영상·브런치 글 한 편. 형식이 맞지 않으면 넣지 않음"""
+    if not isinstance(r, dict) or not r.get("title") or not RELATED_URL.match(str(r.get("url", ""))):
+        return ""
+    label = "함께 보면 좋은 영상" if r.get("kind") == "유튜브" else "함께 읽으면 좋은 글"
+    return ('<a class="rel" href="%s" target="_blank" rel="noopener"><small>%s · %s</small><strong>%s ↗</strong></a>'
+            % (esc(r["url"]), label, esc(r.get("kind")), esc(r["title"])))
+
+
+def library_related():
+    path = p("library", "related.json")
+    return json.loads(read(path)) if os.path.exists(path) else {}
+
+
+def channels_box(related=None):
     """모든 자료·뉴스 글 하단의 유튜브·브런치 안내 (library.html의 channelsBox와 같은 모양)"""
     rows = ""
     for name, desc, url in (("유튜브", "영화로 풀어가는 웰다잉 이야기", site_config("YOUTUBE")),
@@ -203,7 +220,7 @@ def channels_box():
             shown = re.sub(r"^https?://(www\.)?|\?.*$", "", url)
             rows += ('<a href="%s" target="_blank" rel="noopener"><b>%s</b><span>%s</span><span class="addr">%s ↗</span></a>'
                      % (esc(url), name, desc, esc(shown)))
-    return '<aside class="channels" aria-label="유튜브와 브런치"><p>더 많은 이야기는 유튜브와 브런치에서 만나실 수 있습니다.</p>%s</aside>' % rows
+    return '<aside class="channels" aria-label="유튜브와 브런치">%s<p>더 많은 이야기는 유튜브와 브런치에서 만나실 수 있습니다.</p>%s</aside>' % (related_link(related), rows)
 
 
 def item_page(x):
@@ -248,7 +265,7 @@ def item_page(x):
     if links:
         out.append('<div class="links">%s</div>' % links)
     out.append(check_cta(x, f))
-    out.append(channels_box())
+    out.append(channels_box(library_related().get(x["id"])))
     n_cm = len(x.get("comments") or [])
     out.append('<button type="button" class="heart" id="like" aria-pressed="false" style="width:fit-content">'
                '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 4.3 2.3h1.8c.7-1.2 2.2-2.3 4.3-2.3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>'
@@ -312,7 +329,7 @@ def issue_page(x):
         out.append('<p class="note">기사 요약은 원문을 바탕으로 데스카페가 다시 쓴 것입니다. 정확한 내용은 원문을 확인해 주세요.</p>')
     if x.get("care"):
         out.append('<p class="note">마음이 많이 힘드시다면 혼자 견디지 마세요. 자살예방 상담전화 109 (24시간)</p>')
-    out.append(channels_box())
+    out.append(channels_box(x.get("related")))
     out.append('<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">'
                '<span>이번 주 소식을 보고 떠오른 생각이 있으신가요?</span><a class="btn btn-ghost btn-small" href="thoughts.html">생각 나누기에 남기기</a></div>')
     out.append('</article></main>')
