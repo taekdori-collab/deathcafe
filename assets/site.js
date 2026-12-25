@@ -74,7 +74,7 @@ var DC = (function(){
     var nodes=[], n, marks=[];
     var w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode:function(t){
       if(!t.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-      return t.parentNode.closest("script,style,mark,button,.back,.comments,.findbar") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      return t.parentNode.closest("script,style,mark,button,.back,.comments,.channels,.findbar") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
     }});
     while((n=w.nextNode())) nodes.push(n);
     nodes.forEach(function(node){
