@@ -142,10 +142,6 @@ def head(title, desc, path, image=None, kind="article", jsonld=None):
 <link rel="stylesheet" href="assets/style.css">
 <style>{page_styles()}
   a.back{{text-decoration:none;}}
-  .selfcta{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:20px 22px;}}
-  @media (max-width:640px){{.selfcta{{grid-template-columns:1fr;}}}}
-  .selfcta strong{{display:block;font-family:'Noto Serif KR',serif;font-size:1.08rem;margin:4px 0 6px;}}
-  .selfcta p{{margin:0;color:var(--text-soft);font-size:.92rem;}}
 </style>
 </head>
 <body>
@@ -178,14 +174,35 @@ CHECK_LINES = [
 ]
 
 
+CHECK_DESC = "네 영역 점수와 오늘 가족에게 건넬 질문 하나를 알려드립니다. 답변은 저장되지 않습니다."
+# 많이 읽히는 글은 주제에 맞춘 문구를 따로 씀: 글 번호 -> (한 줄, 설명, 버튼) (2026-12-25)
+CHECK_CUSTOM = {
+    "lib002": ("사랑하는 사람에게 하고 싶은 말, 지금 나는 전하며 살고 있을까요?", CHECK_DESC, "3분 자가진단 해보기"),
+    "lib003": ("의향서를 쓰기 전, 내 뜻은 얼마나 정리되어 있을까요?", CHECK_DESC, "내 뜻 점검해 보기"),
+    "lib011": ("내가 바라는 돌봄과 마무리, 가족은 알고 있을까요?",
+               "생애말기 의료에 대한 내 뜻을 돌아보고, 오늘 가족에게 건넬 질문 하나를 받아 보세요. 답변은 저장되지 않습니다.",
+               "내 생각 정리해 보기"),
+}
+
+
+def news_check(x):
+    """뉴스 한 호에 한 번. 109 안내가 붙는 호(care)는 버튼 대신 한 줄 링크"""
+    if x.get("care"):
+        return '<p class="selfline">나의 준비가 궁금하시다면 <a class="ncheck" href="check.html?from=news-%s">웰다잉 자가진단</a>을 천천히 해보셔도 좋습니다. (약 3분)</p>' % esc(x["id"])
+    return ('<aside class="selfcta" aria-label="웰다잉 준비도 자가진단"><div>'
+            '<span class="eyebrow">3분 · 12문항 자가진단</span><strong>이번 주 소식을 읽고 난 지금, 나는 얼마나 준비되어 있을까요?</strong><p>%s</p></div>'
+            '<a class="btn btn-primary ncheck" href="check.html?from=news-%s">3분 자가진단 해보기</a></aside>' % (CHECK_DESC, esc(x["id"])))
+
+
 def check_cta(x, f):
     line = CHECK_LINES[f] if 0 <= f < len(CHECK_LINES) else CHECK_LINES[0]
+    line, desc, button = CHECK_CUSTOM.get(x["id"], (line, CHECK_DESC, "내 웰다잉 준비도 확인하기"))
     return ('<aside class="selfcta" aria-label="웰다잉 준비도 자가진단"><div>'
             '<span class="eyebrow">3분 · 12문항 자가진단</span>'
             '<strong>%s</strong>'
-            '<p>네 영역 점수와 오늘 가족에게 건넬 질문 하나를 알려드립니다. 답변은 저장되지 않습니다.</p></div>'
-            '<a class="btn btn-primary" id="checkCta" href="check.html?from=%s">내 웰다잉 준비도 확인하기</a></aside>'
-            % (esc(line), esc(x["id"])))
+            '<p>%s</p></div>'
+            '<a class="btn btn-primary" id="checkCta" href="check.html?from=%s">%s</a></aside>'
+            % (esc(line), esc(desc), esc(x["id"]), esc(button)))
 
 
 def site_config(key):
@@ -328,12 +345,13 @@ def issue_page(x):
     else:
         out.append('<p class="note">기사 요약은 원문을 바탕으로 데스카페가 다시 쓴 것입니다. 정확한 내용은 원문을 확인해 주세요.</p>')
     if x.get("care"):
-        out.append('<p class="note">마음이 많이 힘드시다면 혼자 견디지 마세요. 자살예방 상담전화 109 (24시간)</p>')
+        out.append('<p class="carebox">마음이 많이 힘드시다면 혼자 견디지 마세요. <a href="tel:109">자살예방 상담전화 109</a> (24시간)</p>')
+    out.append(news_check(x))
     out.append(channels_box(x.get("related")))
     out.append('<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">'
                '<span>이번 주 소식을 보고 떠오른 생각이 있으신가요?</span><a class="btn btn-ghost btn-small" href="thoughts.html">생각 나누기에 남기기</a></div>')
     out.append('</article></main>')
-    out.append(FOOT + '<script>DC.chrome("library.html");</script>\n</body>\n</html>\n')
+    out.append(FOOT + '<script>DC.chrome("library.html");document.querySelectorAll(".ncheck").forEach(function(a){a.addEventListener("click",function(){try{if(window.gtag)gtag("event","news_check_click",{item_id:"news-%s"});}catch(e){}});});</script>\n</body>\n</html>\n' % esc(x["id"]))
     return path, "\n".join(out)
 
 

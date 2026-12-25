@@ -43,6 +43,10 @@
 - `related`: 글 하단에 보일 추천 한 편(선택). 아래 "추천 한 편" 참고
 - `no`: 게시된 호 기준 일련번호 (index.json의 가장 큰 no + 1)
 
+## 자가진단 안내 (2026-12-25 추가)
+- 호 하단에 한 번, 자동으로 들어갑니다. JSON에 따로 쓰지 않습니다. `care: true`인 호는 버튼 대신 한 줄 링크로 바뀌고 109 안내가 상자로 보입니다.
+- 문구는 `tools/build.py`의 `news_check`와 `library.html`의 `openIssue`(초안 미리보기)를 함께 고칩니다.
+
 ## 추천 한 편 (2026-12-25 추가, 매 호 초안에 넣음)
 - 호 파일 맨 바깥 단계에 넣습니다: `"related": {"kind": "브런치", "title": "...", "url": "https://brunch.co.kr/@ujuboygpqn/36"}`
 - `library/related-catalog.json`의 `items`에서만 고르고 `kind`·`title`·`url`을 그대로 옮깁니다. 없는 주소를 만들지 않습니다.

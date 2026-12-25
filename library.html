@@ -89,6 +89,15 @@
   .view{border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-size:.93rem;line-height:1.75;}
   .view b{display:block;font-size:.76rem;letter-spacing:.06em;color:var(--accent);margin-bottom:2px;}
   .note{font-size:.82rem;color:var(--text-faint);margin:0;}
+  /* 자가진단 안내, 109 안내 */
+  .selfcta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:20px 22px;}
+  @media (max-width:640px){.selfcta{grid-template-columns:1fr;}}
+  .selfcta strong{display:block;font-family:'Noto Serif KR',serif;font-size:1.08rem;margin:4px 0 6px;}
+  .selfcta p{margin:0;color:var(--text-soft);font-size:.92rem;}
+  .selfline{margin:0;font-size:.92rem;color:var(--text-soft);}
+  .selfline a{color:var(--accent);}
+  .carebox{margin:0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--focus);border-radius:12px;padding:16px 18px;line-height:1.7;}
+  .carebox a{font-weight:700;color:inherit;}
   /* 글 하단 유튜브·브런치 안내 */
   .channels{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 2px;display:flex;flex-direction:column;gap:4px;}
   .channels p{margin:0 0 4px;font-size:.92rem;color:var(--text-soft);}
@@ -328,7 +337,10 @@
           +(n.comment?'<div class="view"><b>차준택의 시선</b>'+esc(n.comment)+'</div>':'')+'</li>';
       }).join('')+'</ol>';
       h+='<p class="note">'+esc(x.note||'기사 요약은 원문을 바탕으로 데스카페가 다시 쓴 것입니다. 정확한 내용은 원문을 확인해 주세요.')+'</p>';
-      if(x.care) h+='<p class="note">마음이 많이 힘드시다면 혼자 견디지 마세요. 자살예방 상담전화 109 (24시간)</p>';
+      if(x.care) h+='<p class="carebox">마음이 많이 힘드시다면 혼자 견디지 마세요. <a href="tel:109">자살예방 상담전화 109</a> (24시간)</p>';
+      h+=x.care
+        ?'<p class="selfline">나의 준비가 궁금하시다면 <a class="ncheck" href="check.html?from=news-'+esc(id)+'">웰다잉 자가진단</a>을 천천히 해보셔도 좋습니다. (약 3분)</p>'
+        :'<aside class="selfcta" aria-label="웰다잉 준비도 자가진단"><div><span class="eyebrow">3분 · 12문항 자가진단</span><strong>이번 주 소식을 읽고 난 지금, 나는 얼마나 준비되어 있을까요?</strong><p>네 영역 점수와 오늘 가족에게 건넬 질문 하나를 알려드립니다. 답변은 저장되지 않습니다.</p></div><a class="btn btn-primary" href="check.html?from=news-'+esc(id)+'">3분 자가진단 해보기</a></aside>';
       h+=channelsBox(x.related);
       h+='<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>이번 주 소식을 보고 떠오른 생각이 있으신가요?</span><a class="btn btn-ghost btn-small" href="thoughts.html">생각 나누기에 남기기</a></div>';
       var d=$('detailView'); d.innerHTML=h; d.hidden=false; $('listView').hidden=true; window.scrollTo(0,0);
