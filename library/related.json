@@ -1,3 +1,13 @@
 {
- "_안내": "자료실 글 하단의 추천 한 편. 자료 번호별로 {kind, title, url}을 적습니다(kind는 유튜브 또는 브런치). 웰다잉 뉴스는 호 파일(news/*.json)의 related에 적습니다."
+ "_안내": "자료실 글 하단의 추천 한 편. 자료 번호별로 {kind, title, url}을 적습니다(kind는 유튜브 또는 브런치). 웰다잉 뉴스는 호 파일(news/*.json)의 related에 적습니다.",
+ "lib024": {
+  "kind": "유튜브",
+  "title": "영화 〈크로닉〉: 혼자 씻을 수 없게 된다면, 누구의 손길을 받고 싶습니까?",
+  "url": "https://www.youtube.com/watch?v=whC02VAEZCg"
+ },
+ "lib025": {
+  "kind": "유튜브",
+  "title": "영화 〈히말라야〉가 주는 교훈: 죽어가는 순간 진짜 필요한 단 한 가지",
+  "url": "https://www.youtube.com/watch?v=tgucMi8pGwY"
+ }
 }
