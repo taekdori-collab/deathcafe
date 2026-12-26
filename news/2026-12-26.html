@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- Google Analytics (방문자 통계) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4SY5YWQJR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y4SY5YWQJR');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/">
+<title>웰다잉 뉴스 위클리 제13호 | 데스카페 웰다잉 뉴스</title>
+<meta name="description" content="웰다잉 뉴스 위클리 제13호 (2026. 12. 19. ~ 12. 25.) 마지막을 스스로 정할 시점과, 그 곁을 지킬 돌봄을 다시 묻는 한 해의 끝">
+<link rel="canonical" href="https://deathcafe.co.kr/news/2026-12-26.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Death Cafe 데스카페">
+<meta property="og:title" content="웰다잉 뉴스 위클리 제13호 | 데스카페 웰다잉 뉴스">
+<meta property="og:description" content="웰다잉 뉴스 위클리 제13호 (2026. 12. 19. ~ 12. 25.) 마지막을 스스로 정할 시점과, 그 곁을 지킬 돌봄을 다시 묻는 한 해의 끝">
+<meta property="og:url" content="https://deathcafe.co.kr/news/2026-12-26.html">
+<meta property="og:image" content="https://deathcafe.co.kr/assets/profile.jpg">
+<meta property="og:locale" content="ko_KR">
+<link rel="alternate" type="application/rss+xml" title="Death Cafe 데스카페" href="https://deathcafe.co.kr/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "웰다잉 뉴스 위클리 제13호", "description": "마지막을 스스로 정할 시점과, 그 곁을 지킬 돌봄을 다시 묻는 한 해의 끝", "author": {"@type": "Person", "name": "차준택", "url": "https://deathcafe.co.kr/about.html"}, "publisher": {"@type": "Organization", "name": "Death Cafe 데스카페", "url": "https://deathcafe.co.kr/"}, "mainEntityOfPage": "https://deathcafe.co.kr/news/2026-12-26.html", "inLanguage": "ko", "datePublished": "2026-12-26"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .stack{display:flex;flex-direction:column;gap:28px;}
+  .fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);}
+  @media (max-width:640px){.fields{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .field-btn{font:inherit;text-align:left;background:transparent;border:0;border-right:1px solid var(--line);padding:14px 14px 12px;cursor:pointer;color:var(--text-soft);display:flex;flex-direction:column;gap:2px;}
+  .field-btn:last-child{border-right:0;}
+  @media (max-width:640px){.field-btn:nth-child(2n){border-right:0;}.field-btn:nth-child(-n+4){border-bottom:1px solid var(--line);}.field-btn.news-btn{grid-column:1/-1;}}
+  .field-btn .n{font-size:.72rem;font-weight:700;color:var(--text-faint);letter-spacing:.06em;}
+  .field-btn .t{font-family:'Noto Serif KR',serif;font-weight:600;font-size:.98rem;color:var(--text);line-height:1.4;}
+  .field-btn .c{margin-top:auto;padding-top:2px;font-size:.78rem;color:var(--text-faint);font-variant-numeric:tabular-nums;}
+  .field-btn[aria-pressed="true"]{background:var(--accent-soft);}
+  .field-btn[aria-pressed="true"] .n{color:var(--accent);}
+  .all-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:-14px;}
+  .all-row button.link{font:inherit;font-size:.84rem;background:none;border:0;color:var(--text-soft);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0;}
+  .types{display:flex;gap:6px;flex-wrap:wrap;}
+  .chip{font:inherit;font-size:.8rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text-soft);cursor:pointer;}
+  .chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text);}
+  .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+  .item{border-bottom:1px solid var(--line);}
+  .item .open{font:inherit;color:inherit;text-align:left;width:100%;background:none;border:0;cursor:pointer;padding:18px 4px;display:flex;flex-direction:column;gap:6px;text-decoration:none;}
+  .item .open:hover .ttl{color:var(--accent);}
+  .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--text-faint);}
+  .badge{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--surface-2);color:var(--text-soft);}
+  .badge.lec{background:var(--accent-soft);color:var(--accent);}
+  .ttl{font-family:'Noto Serif KR',serif;font-weight:600;font-size:1.06rem;}
+  .sum{font-size:.9rem;color:var(--text-soft);}
+  .stats{font-size:.8rem;color:var(--text-faint);font-variant-numeric:tabular-nums;}
+  .empty{padding:28px 4px;color:var(--text-faint);}
+  .detail{display:flex;flex-direction:column;gap:18px;padding-top:40px;}
+  .back{font:inherit;font-size:.88rem;background:none;border:0;color:var(--text-soft);cursor:pointer;padding:0;width:fit-content;}
+  .detail h1{font-size:clamp(1.4rem,3.5vw,1.9rem);}
+  .body{margin:0;}
+  .body p{margin:0 0 1em;line-height:1.85;}
+  .body p:last-child{margin-bottom:0;}
+  .body strong{font-weight:700;}
+  .body .hl{color:var(--accent);}
+  .slide{margin:0;}
+  .slide img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);}
+  .attach{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+  .attach .fn{font-weight:500;}
+  .links{display:flex;gap:10px;flex-wrap:wrap;}
+  .comments{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:14px;}
+  .comments h2{font-size:1rem;}
+  .cmt{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+  .cmt .who{font-size:.84rem;font-weight:700;}
+  .cmt .who span{font-weight:400;color:var(--text-faint);margin-left:8px;}
+  .cmt p{margin:0;font-size:.94rem;white-space:pre-wrap;}
+  .cform{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .cform textarea{grid-column:1 / -1;}
+  .cform .foot{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  /* 탭: 주제별 자료 | 웰다잉 뉴스 */
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:-6px;}
+  .tab{font:inherit;font-size:.95rem;font-weight:500;background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;margin-bottom:-1px;color:var(--text-soft);cursor:pointer;}
+  .tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent);font-weight:700;}
+  .news-intro{font-size:.92rem;color:var(--text-soft);margin:0;}
+  .issue-no{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--accent-soft);color:var(--accent);}
+  .draft-bar{background:var(--surface-2);border:1px dashed var(--accent);border-radius:10px;padding:12px 16px;font-size:.88rem;color:var(--text-soft);}
+  .lead{font-size:1rem;line-height:1.85;margin:0;color:var(--text);}
+  .news-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;counter-reset:nw;}
+  .news-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;}
+  .news-item h2{font-size:1.08rem;line-height:1.5;margin:0;}
+  .news-item h2::before{counter-increment:nw;content:counter(nw) ". ";color:var(--accent);}
+  .news-item .sm{margin:0;line-height:1.8;font-size:.95rem;}
+  .src{font-size:.82rem;color:var(--text-faint);}
+  .src a{color:var(--text-soft);}
+  .view{border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-size:.93rem;line-height:1.75;}
+  .view b{display:block;font-size:.76rem;letter-spacing:.06em;color:var(--accent);margin-bottom:2px;}
+  .note{font-size:.82rem;color:var(--text-faint);margin:0;}
+  /* 자가진단 안내, 109 안내 */
+  .selfcta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:20px 22px;}
+  @media (max-width:640px){.selfcta{grid-template-columns:1fr;}}
+  .selfcta strong{display:block;font-family:'Noto Serif KR',serif;font-size:1.08rem;margin:4px 0 6px;}
+  .selfcta p{margin:0;color:var(--text-soft);font-size:.92rem;}
+  .selfline{margin:0;font-size:.92rem;color:var(--text-soft);}
+  .selfline a{color:var(--accent);}
+  .carebox{margin:0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--focus);border-radius:12px;padding:16px 18px;line-height:1.7;}
+  .carebox a{font-weight:700;color:inherit;}
+  /* 글 하단 유튜브·브런치 안내 */
+  .channels{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 2px;display:flex;flex-direction:column;gap:4px;}
+  .channels p{margin:0 0 4px;font-size:.92rem;color:var(--text-soft);}
+  .channels a{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:7px 0;color:var(--text);text-decoration:none;font-size:.94rem;}
+  .channels .addr{color:var(--accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;}
+  .channels .rel{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:var(--accent-soft);border-radius:10px;padding:14px 16px;margin-bottom:12px;}
+  .channels .rel small{font-size:.8rem;font-weight:700;color:var(--accent);}
+  .channels .rel strong{font-family:'Noto Serif KR',serif;font-size:1.02rem;font-weight:600;line-height:1.5;}
+  /* 검색 */
+  .search{position:relative;display:flex;align-items:center;}
+  .search svg{position:absolute;left:14px;width:18px;height:18px;color:var(--text-faint);pointer-events:none;}
+  .search input{width:100%;padding:12px 44px 12px 42px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:1rem;-webkit-appearance:none;appearance:none;}
+  .search input::-webkit-search-cancel-button{display:none;}
+  .search input:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:transparent;}
+  .search .clear{position:absolute;right:6px;width:34px;height:34px;border-radius:999px;border:0;background:transparent;color:var(--text-faint);cursor:pointer;font:inherit;}
+  .search .clear:hover{background:var(--surface-2);color:var(--text);}
+  .result-line{margin:-6px 0 0;font-size:.88rem;color:var(--text-soft);}
+  .result-line b{color:var(--text);}
+  .snip{font-size:.86rem;color:var(--text-soft);line-height:1.7;border-left:2px solid var(--line);padding-left:10px;}
+  .snip .k{color:var(--text-faint);margin-right:4px;}
+  .more{display:flex;flex-direction:column;gap:8px;margin-top:-6px;}
+  .more p{margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.88rem;color:var(--text-soft);background:var(--surface-2);border-radius:10px;padding:10px 14px;}
+  .more button{font:inherit;font-size:.86rem;font-weight:700;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;}
+
+  a.back{text-decoration:none;}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap narrow"><article class="detail">
+<a class="back" href="library.html#news">← 웰다잉 뉴스 목록</a>
+<div class="meta"><span class="issue-no">제13호</span><span>2026. 12. 19. ~ 12. 25.</span><span>웰다잉 뉴스</span></div>
+<h1>웰다잉 뉴스 위클리 제13호</h1>
+<p class="lead">한 해의 마지막 주, 연명의료를 언제부터 스스로 결정할 수 있게 할지에 대해 국가생명윤리심의위원회가 &#x27;말기&#x27;까지 넓히자는 권고를 내놓았습니다. 지역에서는 웰다잉 문화를 뒷받침하는 조례가 통과되고, 호스피스 병동은 환자를 떠나보낸 가족의 애도까지 함께했습니다. 한편 혼자 사는 사람이 늘수록 고립의 그늘도 짙어진다는 점검과, 영국 정부의 호스피스 재원 확대 약속도 함께 담았습니다.</p>
+<ol class="news-items">
+<li class="news-item"><div class="meta"><span class="badge lec">생애말기와 연명의료</span></div><h2>연명의료 결정, &#x27;임종 직전&#x27;에서 &#x27;말기&#x27;로…국가생명윤리심의위원회 개선 권고</h2><p class="sm">국가생명윤리심의위원회가 12월 22일 회의에서 연명의료를 유보하거나 중단할 수 있는 시점을 임종 과정에서 말기까지 넓히되, 환자 본인의 뜻이 확인될 때로 한정하자는 권고안을 의결했습니다. 연고가 없거나 가족과 관계가 끊긴 환자의 결정 절차를 보완하고, 사전돌봄계획 도입과 의료진 상담에 대한 보상도 검토하자는 내용이 담겼습니다. 아직 법이 바뀐 것은 아니며, 보건복지부는 권고를 토대로 구체적인 개선안을 마련하겠다는 입장입니다.</p><div class="src">출처: 뉴시스 · 2026. 12. 22. · <a href="https://www.newsis.com/view/NISX20261222_0003919066" target="_blank" rel="noopener nofollow">원문 보기 ↗</a></div><div class="view"><b>차준택의 시선</b>결정할 수 있는 시점이 앞당겨진다는 것은, 그만큼 내 뜻을 미리 분명히 해 두어야 한다는 뜻이기도 합니다. 제도가 바뀌기를 기다리기보다 &#x27;말기 진단을 받는다면 나는 무엇을 원할까&#x27;를 지금 가족과 한 번 이야기해 보면 좋겠습니다.</div></li>
+<li class="news-item"><div class="meta"><span class="badge lec">왜 죽음학인가</span></div><h2>죽음 준비를 지역이 함께 돕는다…용인시의회, &#x27;웰다잉 문화조성 조례&#x27; 통과</h2><p class="sm">용인시의회가 12월 22일 본회의에서 웰다잉 문화조성에 관한 조례안을 가결했습니다. 조례에는 웰다잉·생명존중 교육과 홍보, 생애 마무리 준비 프로그램, 장례문화 개선, 호스피스와 연명의료결정제도 안내 및 관련 기관 연계가 시의 역할로 담겼습니다. 사전연명의료의향서 작성은 지정 등록기관과 연계해 돕고, 관련 단체를 지원할 근거도 마련됐습니다.</p><div class="src">출처: 파이낸셜뉴스 · 2026. 12. 23. · <a href="https://www.fnnews.com/news/202612231123453322" target="_blank" rel="noopener nofollow">원문 보기 ↗</a></div><div class="view"><b>차준택의 시선</b>조례는 시작일 뿐이고, 그 안에 담긴 교육과 상담이 실제로 주민 곁에 닿을 때 의미가 생깁니다. 내가 사는 지역에도 이런 근거와 프로그램이 있는지 한 번 찾아보시길 권합니다.</div></li>
+<li class="news-item"><div class="meta"><span class="badge lec">죽음과 죽어감</span></div><h2>환자를 떠나보낸 뒤에도 이어지는 돌봄…천안의료원, 호스피스 사별가족 모임</h2><p class="sm">천안의료원 호스피스완화의료실이 12월 15일 호스피스에서 가족을 떠나보낸 유가족을 초청해 슬픔을 나누는 사별가족 모임을 열었습니다. 병원은 사별 이후의 돌봄도 호스피스가 맡아야 할 몫으로 보고 유가족 지지 활동을 이어 가고 있다고 밝혔습니다.</p><div class="src">출처: 금강일보 · 2026. 12. 20. · <a href="https://www.ggilbo.com/news/articleView.html?idxno=1200476" target="_blank" rel="noopener nofollow">원문 보기 ↗</a></div><div class="view"><b>차준택의 시선</b>연말은 떠난 사람의 빈자리가 유난히 크게 느껴지는 때입니다. 올해 가족을 잃은 분이 주변에 있다면, 모임 자리에서 그분의 이름을 조심스레 함께 기억해 드리는 것도 위로가 될 수 있습니다.</div></li>
+<li class="news-item"><div class="meta"><span class="badge lec">죽음준비</span></div><h2>1인 가구 824만 시대, 외로움과 고립은 여전히 숙제…한 해를 돌아본 점검</h2><p class="sm">1인 가구가 824만 가구를 넘은 올해를 돌아보며, 혼자 사는 사람들이 느끼는 외로움과 관계망 부재가 여전히 크다는 조사 결과들을 정리한 기획 기사입니다. 고독사 사망자는 2020년 3,279명에서 2024년 3,924명으로 늘었지만, 예방 조례를 둔 지자체는 119곳에 머물렀습니다. 전문가들은 위험군을 찾아 안부를 묻는 데서 나아가 실제 관계를 만들어 주는 지원으로 바뀌어야 한다고 제언했습니다.</p><div class="src">출처: 1코노미뉴스 · 2026. 12. 23. · <a href="https://www.1conomynews.co.kr/news/articleView.html?idxno=52290" target="_blank" rel="noopener nofollow">원문 보기 ↗</a></div><div class="view"><b>차준택의 시선</b>혼자 산다는 것이 곧 외롭다는 뜻은 아니지만, 위급할 때 나를 찾아 줄 사람이 있는지는 미리 생각해 둘 일입니다. 새해에는 연락할 사람과 나를 챙겨 줄 사람을 한두 명씩 정해 서로 알려 두면 어떨까요.</div></li>
+<li class="news-item"><div class="meta"><span class="badge lec">생애말기와 연명의료</span></div><h2>영국 정부, 2028년부터 호스피스 재원 1억 파운드 추가 약속…현장은 &quot;그때까지가 고비&quot;</h2><p class="sm">영국 정부가 10개년 국가계획의 하나로 2028년부터 잉글랜드 호스피스에 1억 파운드 규모의 재원을 추가로 지원하겠다고 밝혔습니다. 재원은 호스피스의 지속 가능성과 재택 돌봄, 지역 간호 인력, 병상 확충에 쓰일 예정입니다. 호스피스 현장에서는 환영하면서도 지원이 시작되기 전까지 병상 축소와 대기 문제가 이어질 수 있다고 우려했고, 구체적 배분 방식은 아직 정해지지 않았습니다.</p><div class="src">출처: ITV News · 2026. 12. 20. · <a href="https://www.itv.com/news/central/2026-12-20/family-who-used-hospice-care-care-for-react-to-governments-funding-pledge" target="_blank" rel="noopener nofollow">원문 보기 ↗</a></div><div class="view"><b>차준택의 시선</b>기부와 후원으로 운영되는 영국 호스피스의 사정은, 호스피스가 결국 사회가 함께 지탱하는 돌봄이라는 점을 보여 줍니다. 우리 지역 호스피스가 어떻게 운영되는지 관심을 가져 보는 것도 좋은 죽음 준비의 한 걸음입니다.</div></li>
+</ol>
+<p class="note">기사 요약은 원문을 바탕으로 데스카페가 다시 쓴 것입니다. 정확한 내용은 원문을 확인해 주세요.</p>
+<p class="carebox">마음이 많이 힘드시다면 혼자 견디지 마세요. <a href="tel:109">자살예방 상담전화 109</a> (24시간)</p>
+<p class="selfline">나의 준비가 궁금하시다면 <a class="ncheck" href="check.html?from=news-2026-12-26">웰다잉 자가진단</a>을 천천히 해보셔도 좋습니다. (약 3분)</p>
+<aside class="channels" aria-label="유튜브와 브런치"><a class="rel" href="https://www.youtube.com/watch?v=DttrgCqO1uE" target="_blank" rel="noopener"><small>함께 보면 좋은 영상 · 유튜브</small><strong>미드 〈브레이킹 배드〉: 남은 삶이 3개월뿐이라면 이 치료를 받으시겠습니까? ↗</strong></a><p>더 많은 이야기는 유튜브와 브런치에서 만나실 수 있습니다.</p><a href="https://www.youtube.com/@spiritcare139" target="_blank" rel="noopener"><b>유튜브</b><span>영화로 풀어가는 웰다잉 이야기</span><span class="addr">youtube.com/@spiritcare139 ↗</span></a><a href="https://brunch.co.kr/@ujuboygpqn?tab=works" target="_blank" rel="noopener"><b>브런치</b><span>차준택 Spirit Care의 글</span><span class="addr">brunch.co.kr/@ujuboygpqn ↗</span></a></aside>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>이번 주 소식을 보고 떠오른 생각이 있으신가요?</span><a class="btn btn-ghost btn-small" href="thoughts.html">생각 나누기에 남기기</a></div>
+</article></main>
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+<script>DC.chrome("library.html");document.querySelectorAll(".ncheck").forEach(function(a){a.addEventListener("click",function(){try{if(window.gtag)gtag("event","news_check_click",{item_id:"news-2026-12-26"});}catch(e){}});});</script>
+</body>
+</html>
