@@ -10,7 +10,7 @@ var DC = (function(){
     BRUNCH: "https://brunch.co.kr/@ujuboygpqn?tab=works",
     YOUTUBE: "https://www.youtube.com/@spiritcare139"
   };
-  var FIELDS = ["왜 죽음학인가","죽음과 죽어감","생애말기와 연명의료","죽음준비"];
+  var FIELDS = ["왜 죽음학인가","죽음과 죽어감","생애말기와 연명의료","죽음준비","보험과 상속: 떠나기 전, 떠난 뒤"];
 
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function today(){return new Date().toLocaleDateString('ko-KR');}
@@ -166,6 +166,17 @@ var DC = (function(){
     data = data || {};
     if(!CONFIG.API_URL) return Promise.resolve(local(action, data));
     var body = JSON.stringify(Object.assign({action:action}, data));
+    if(action==="listLibrary") return Promise.all([send(body), fieldMap()]).then(function(a){
+      ((a[0]&&a[0].items)||[]).forEach(function(x){if(a[1][x.id]!=null) x.f=a[1][x.id];});
+      return a[0];
+    });
+    return send(body);
+  }
+  /* 다섯 번째 분야는 구글 시트에 '죽음준비'로 적고, library/fields.json에서 글 번호별로 분야를 바꿈 */
+  function fieldMap(){
+    return fetch('library/fields.json?v='+Date.now()).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};});
+  }
+  function send(body){
     return fetch(CONFIG.API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:body})
       .then(function(r){return r.json();})
       .catch(function(){return {ok:false, error:"연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요."};});

@@ -7,12 +7,12 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y4SY5YWQJR');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>자료실 | Death Cafe 데스카페</title>
-<meta name="description" content="왜 죽음학인가, 죽음과 죽어감, 생애말기와 연명의료, 죽음준비. 네 가지 주제의 웰다잉 강의자료와 글, 영상, 소식을 모았습니다.">
+<meta name="description" content="왜 죽음학인가, 죽음과 죽어감, 생애말기와 연명의료, 죽음준비, 보험과 상속. 웰다잉 강의자료와 글, 영상, 소식을 모았습니다.">
 <link rel="canonical" href="https://deathcafe.co.kr/library.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Death Cafe 데스카페">
 <meta property="og:title" content="자료실 | Death Cafe 데스카페">
-<meta property="og:description" content="왜 죽음학인가, 죽음과 죽어감, 생애말기와 연명의료, 죽음준비. 네 가지 주제의 웰다잉 강의자료와 글, 영상, 소식을 모았습니다.">
+<meta property="og:description" content="왜 죽음학인가, 죽음과 죽어감, 생애말기와 연명의료, 죽음준비, 보험과 상속. 웰다잉 강의자료와 글, 영상, 소식을 모았습니다.">
 <meta property="og:url" content="https://deathcafe.co.kr/library.html">
 <meta property="og:image" content="https://deathcafe.co.kr/assets/profile.jpg">
 <meta property="og:locale" content="ko_KR">
@@ -28,6 +28,8 @@
   .field-btn{font:inherit;text-align:left;background:transparent;border:0;border-right:1px solid var(--line);padding:14px 14px 12px;cursor:pointer;color:var(--text-soft);display:flex;flex-direction:column;gap:2px;}
   .field-btn:last-child{border-right:0;}
   @media (max-width:640px){.field-btn:nth-child(2n){border-right:0;}.field-btn:nth-child(-n+4){border-bottom:1px solid var(--line);}.field-btn.news-btn{grid-column:1/-1;}}
+  @media (min-width:641px){.fields.six{grid-template-columns:repeat(3,minmax(0,1fr));}.fields.six>:nth-child(3n){border-right:0;}.fields.six>:nth-child(-n+3){border-bottom:1px solid var(--line);}}
+  @media (max-width:640px){.fields.six .field-btn.news-btn{grid-column:auto;}}
   .field-btn .n{font-size:.72rem;font-weight:700;color:var(--text-faint);letter-spacing:.06em;}
   .field-btn .t{font-family:'Noto Serif KR',serif;font-weight:600;font-size:.98rem;color:var(--text);line-height:1.4;}
   .field-btn .c{margin-top:auto;padding-top:2px;font-size:.78rem;color:var(--text-faint);font-variant-numeric:tabular-nums;}
@@ -130,7 +132,7 @@
     <section class="page-head" style="padding-bottom:0">
       <span class="eyebrow">자료실</span>
       <h1>웰다잉 자료실</h1>
-      <p>죽음학의 네 가지 주제에 따라 강의자료, 글, 영상, 최신 소식을 모아 두었습니다. 필요한 자료를 자유롭게 보시고 생각을 남겨 주세요.</p>
+      <p>주제별로 강의자료, 글, 영상, 최신 소식을 모아 두었습니다. 필요한 자료를 자유롭게 보시고 생각을 남겨 주세요.</p>
     </section>
     <div class="tabs" role="tablist" aria-label="자료실 구분">
       <button type="button" class="tab" role="tab" id="tabLib" aria-selected="true">주제별 자료</button>
@@ -168,15 +170,17 @@
   var esc=DC.esc, FIELDS=DC.FIELDS, TYPES=["전체","강의자료","글","영상","소식"];
   function ilabel(x){return x.label||('제'+x.no+'호');}
   var items=[], issues=null, kw={}, newsText=null, tab="lib", st={f:null,type:"전체",q:DC.qParam()}, $=function(id){return document.getElementById(id);};
-  var m=/^#f([1-4])$/.exec(location.hash); if(m) st.f=+m[1]-1;
+  var m=/^#f([1-5])$/.exec(location.hash); if(m) st.f=+m[1]-1;
 
   function renderFields(){
-    $('fields').innerHTML=FIELDS.map(function(t,i){
+    var nf=items.some(function(x){return +x.f===4;})?5:4; /* 다섯 번째 분야는 첫 글이 올라온 뒤부터 보임 */
+    $('fields').classList.toggle('six',nf===5);
+    $('fields').innerHTML=FIELDS.slice(0,nf).map(function(t,i){
       var ts=DC.terms(st.q);
       var c=items.filter(function(x){return +x.f===i&&(!ts.length||((st.type==="전체"||x.type===st.type)&&libMatch(x,ts)));}).length;
       return '<button type="button" class="field-btn" data-f="'+i+'" aria-pressed="'+(st.f===i)+'"><span class="n">0'+(i+1)+'</span><span class="t">'+t+'</span><span class="c">'+(ts.length?'검색 결과 '+c:'자료 '+c)+'</span></button>';
     }).join('')
-      +'<button type="button" class="field-btn news-btn" id="newsCard"><span class="n">05</span><span class="t">웰다잉 뉴스</span><span class="c">'+(issues&&issues.length?'최신 '+esc(ilabel(issues[0])):'매주 업데이트')+'</span></button>';
+      +'<button type="button" class="field-btn news-btn" id="newsCard"><span class="n">0'+(nf+1)+'</span><span class="t">웰다잉 뉴스</span><span class="c">'+(issues&&issues.length?'최신 '+esc(ilabel(issues[0])):'매주 업데이트')+'</span></button>';
     $('types').innerHTML=TYPES.map(function(t){return '<button type="button" class="chip" data-t="'+t+'" aria-pressed="'+(st.type===t)+'">'+t+'</button>';}).join('');
     $('showAll').hidden=st.f===null;
   }

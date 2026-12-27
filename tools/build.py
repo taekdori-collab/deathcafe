@@ -32,7 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://deathcafe.co.kr/"
 SITE_NAME = "Death Cafe 데스카페"
 AUTHOR = "차준택"
-FIELDS = ["왜 죽음학인가", "죽음과 죽어감", "생애말기와 연명의료", "죽음준비"]
+FIELDS = ["왜 죽음학인가", "죽음과 죽어감", "생애말기와 연명의료", "죽음준비", "보험과 상속: 떠나기 전, 떠난 뒤"]
 STATIC_PAGES = [  # (경로, 우선순위)
     ("", "1.0"), ("library.html", "0.9"), ("about.html", "0.8"),
     ("lecture.html", "0.8"), ("check.html", "0.8"), ("thoughts.html", "0.7"),
@@ -171,6 +171,7 @@ CHECK_LINES = [
     "떠나보냄과 슬픔을 읽고 난 지금, 내 마음의 준비는 어디쯤일까요?",
     "연명의료와 생애말기를 읽고 난 지금, 내 뜻은 얼마나 정리되어 있을까요?",
     "죽음준비를 읽고 난 지금, 나는 무엇부터 시작하면 좋을까요?",
+    "보험과 상속을 읽고 난 지금, 가족에게 알려 둘 것은 얼마나 정리되어 있을까요?",
 ]
 
 
@@ -429,6 +430,12 @@ def main():
     else:
         items = fetch_library()
     items = [x for x in items if SAFE_ID.match(str(x.get("id", "")))]
+    # 다섯 번째 분야: 시트에는 '죽음준비'로 적고 library/fields.json에서 바꿈 (site.js fieldMap과 같음)
+    fields_path = p("library", "fields.json")
+    field_map = json.loads(read(fields_path)) if os.path.exists(fields_path) else {}
+    for x in items:
+        if x["id"] in field_map:
+            x["f"] = field_map[x["id"]]
 
     issues = json.loads(read(p("news", "index.json"))).get("issues", [])
     issues = [x for x in issues if re.match(r"^\d{4}-\d{2}-\d{2}$", str(x.get("id", "")))]
