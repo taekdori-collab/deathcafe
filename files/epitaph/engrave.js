@@ -26,7 +26,7 @@ var Epitaph=(function(){
           if(k===n){if(from===words.length&&(!best||cost<best.cost)) best={fs:fs,lh:lh,top:top,lines:used,cost:cost};if(best&&!first) first=fs;return;}
           for(var to=from+1;to<=words.length-(n-1-k);to++){
             var s=join(from,to),w=ctx.measureText(s).width; if(w>room[k]) break;
-            var r=1-w/room[k],c=r*r; if(k<n-1&&/[,.!?”]$/.test(s)) c-=.15; if(k===n-1&&w<fs*1.6) c+=.4; if(/[,.!?] /.test(s)) c+=.45;
+            var r=1-w/room[k],c=r*r; if(to<words.length&&/^(때|곳|것|수|줄|적|날|일)/.test(words[to][0])) c+=.6; if(k<n-1&&/[,.!?”]$/.test(s)) c-=.15; if(k===n-1&&w<fs*1.6) c+=.4; if(/[,.!?] /.test(s)) c+=.45;
             go(k+1,to,used.concat([s]),cost+c+.10);
           }
         })(0,0,[],first?(first-fs)*.014:0);
