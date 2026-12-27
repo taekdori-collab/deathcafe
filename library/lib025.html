@@ -29,9 +29,10 @@
   @media (max-width:640px){.fields{grid-template-columns:repeat(2,minmax(0,1fr));}}
   .field-btn{font:inherit;text-align:left;background:transparent;border:0;border-right:1px solid var(--line);padding:14px 14px 12px;cursor:pointer;color:var(--text-soft);display:flex;flex-direction:column;gap:2px;}
   .field-btn:last-child{border-right:0;}
-  @media (max-width:640px){.field-btn:nth-child(2n){border-right:0;}.field-btn:nth-child(-n+4){border-bottom:1px solid var(--line);}.field-btn.news-btn{grid-column:1/-1;}}
-  @media (min-width:641px){.fields.six{grid-template-columns:repeat(3,minmax(0,1fr));}.fields.six>:nth-child(3n){border-right:0;}.fields.six>:nth-child(-n+3){border-bottom:1px solid var(--line);}}
-  @media (max-width:640px){.fields.six .field-btn.news-btn{grid-column:auto;}}
+  @media (max-width:640px){.field-btn:nth-child(2n){border-right:0;}.field-btn:nth-child(-n+4){border-bottom:1px solid var(--line);}.field-btn:nth-child(5){grid-column:1/-1;}}
+  @media (min-width:641px){.fields.four{grid-template-columns:repeat(4,minmax(0,1fr));}}
+  @media (max-width:640px){.fields.four .field-btn:nth-child(n+3){border-bottom:0;}}
+  .tab .no{font-size:.78rem;font-weight:500;color:var(--text-faint);font-variant-numeric:tabular-nums;}
   .field-btn .n{font-size:.72rem;font-weight:700;color:var(--text-faint);letter-spacing:.06em;}
   .field-btn .t{font-family:'Noto Serif KR',serif;font-weight:600;font-size:.98rem;color:var(--text);line-height:1.4;}
   .field-btn .c{margin-top:auto;padding-top:2px;font-size:.78rem;color:var(--text-faint);font-variant-numeric:tabular-nums;}
