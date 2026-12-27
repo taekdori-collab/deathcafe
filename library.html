@@ -27,9 +27,10 @@
   @media (max-width:640px){.fields{grid-template-columns:repeat(2,minmax(0,1fr));}}
   .field-btn{font:inherit;text-align:left;background:transparent;border:0;border-right:1px solid var(--line);padding:14px 14px 12px;cursor:pointer;color:var(--text-soft);display:flex;flex-direction:column;gap:2px;}
   .field-btn:last-child{border-right:0;}
-  @media (max-width:640px){.field-btn:nth-child(2n){border-right:0;}.field-btn:nth-child(-n+4){border-bottom:1px solid var(--line);}.field-btn.news-btn{grid-column:1/-1;}}
-  @media (min-width:641px){.fields.six{grid-template-columns:repeat(3,minmax(0,1fr));}.fields.six>:nth-child(3n){border-right:0;}.fields.six>:nth-child(-n+3){border-bottom:1px solid var(--line);}}
-  @media (max-width:640px){.fields.six .field-btn.news-btn{grid-column:auto;}}
+  @media (max-width:640px){.field-btn:nth-child(2n){border-right:0;}.field-btn:nth-child(-n+4){border-bottom:1px solid var(--line);}.field-btn:nth-child(5){grid-column:1/-1;}}
+  @media (min-width:641px){.fields.four{grid-template-columns:repeat(4,minmax(0,1fr));}}
+  @media (max-width:640px){.fields.four .field-btn:nth-child(n+3){border-bottom:0;}}
+  .tab .no{font-size:.78rem;font-weight:500;color:var(--text-faint);font-variant-numeric:tabular-nums;}
   .field-btn .n{font-size:.72rem;font-weight:700;color:var(--text-faint);letter-spacing:.06em;}
   .field-btn .t{font-family:'Noto Serif KR',serif;font-weight:600;font-size:.98rem;color:var(--text);line-height:1.4;}
   .field-btn .c{margin-top:auto;padding-top:2px;font-size:.78rem;color:var(--text-faint);font-variant-numeric:tabular-nums;}
@@ -174,13 +175,13 @@
 
   function renderFields(){
     var nf=items.some(function(x){return +x.f===4;})?5:4; /* 다섯 번째 분야는 첫 글이 올라온 뒤부터 보임 */
-    $('fields').classList.toggle('six',nf===5);
+    $('fields').classList.toggle('four',nf===4);
     $('fields').innerHTML=FIELDS.slice(0,nf).map(function(t,i){
       var ts=DC.terms(st.q);
       var c=items.filter(function(x){return +x.f===i&&(!ts.length||((st.type==="전체"||x.type===st.type)&&libMatch(x,ts)));}).length;
       return '<button type="button" class="field-btn" data-f="'+i+'" aria-pressed="'+(st.f===i)+'"><span class="n">0'+(i+1)+'</span><span class="t">'+t+'</span><span class="c">'+(ts.length?'검색 결과 '+c:'자료 '+c)+'</span></button>';
-    }).join('')
-      +'<button type="button" class="field-btn news-btn" id="newsCard"><span class="n">0'+(nf+1)+'</span><span class="t">웰다잉 뉴스</span><span class="c">'+(issues&&issues.length?'최신 '+esc(ilabel(issues[0])):'매주 업데이트')+'</span></button>';
+    }).join('');
+    if(issues&&issues.length) $('tabNews').innerHTML='웰다잉 뉴스 <span class="no">· '+esc(ilabel(issues[0]))+'</span>';
     $('types').innerHTML=TYPES.map(function(t){return '<button type="button" class="chip" data-t="'+t+'" aria-pressed="'+(st.type===t)+'">'+t+'</button>';}).join('');
     $('showAll').hidden=st.f===null;
   }
@@ -260,7 +261,7 @@
   $('libMore').addEventListener('click',onMore);
   $('newsMore').addEventListener('click',onMore);
 
-  $('fields').addEventListener('click',function(e){var b=e.target.closest('.field-btn');if(!b)return;if(b.id==='newsCard'){location.hash='news';window.scrollTo(0,0);return;}var f=+b.dataset.f;st.f=(st.f===f)?null:f;render();});
+  $('fields').addEventListener('click',function(e){var b=e.target.closest('.field-btn');if(!b)return;var f=+b.dataset.f;st.f=(st.f===f)?null:f;render();});
   $('types').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;st.type=b.dataset.t;render();});
   $('showAll').addEventListener('click',function(){st.f=null;render();});
 
