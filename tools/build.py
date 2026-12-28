@@ -186,18 +186,41 @@ CHECK_CUSTOM = {
 }
 
 
+# 슬픔이 깊을 수 있는 글: 돌(묘비명)과 계획서를 권하지 않고 자가진단 안내만 둠. 본문에 109·자살이 나오는 글은 자동으로 포함
+SOFT_ITEMS = {"lib018"}
+TOOLS = [  # (통계 이름, 주소, 이름, 설명, 버튼) - library.html의 toolSet과 같은 모양
+    ("check", "check.html", "웰다잉 자가진단", "나의 준비도 알아보기", "3분 진단하기"),
+    ("epitaph", "epitaph.html", "나를 남기는 한 줄", "한 문장을 돌에 새기기", "2분 써 보기"),
+    ("plan", "plan.html", "죽음준비계획서", "내 뜻을 가족에게 남기기", "양식 받기"),
+]
+
+
+def is_soft(x):
+    return x["id"] in SOFT_ITEMS or bool(re.search(r"자살|(?<!\d)109(?!\d)", str(x.get("body") or "")))
+
+
+def tool_set(line, source):
+    """글 하단 '직접 해 보는 웰다잉' 3종 세트"""
+    cards = "".join('<a%s data-tool="%s" href="%s?from=%s"><img src="files/home/%s.webp" width="800" height="500" loading="lazy" alt="">'
+                    '<span><b>%s</b><small>%s</small><i>%s →</i></span></a>'
+                    % (' id="checkCta"' if k == "check" and not source.startswith("news-") else ' class="ncheck"' if k == "check" else "",
+                       k, u, esc(source), k, t, d, b) for k, u, t, d, b in TOOLS)
+    return ('<aside class="tset" aria-label="직접 해 보는 웰다잉"><span class="eyebrow">직접 해 보는 웰다잉</span>'
+            '<strong>%s</strong><div class="g">%s</div></aside>' % (esc(line), cards))
+
+
 def news_check(x):
     """뉴스 한 호에 한 번. 109 안내가 붙는 호(care)는 버튼 대신 한 줄 링크"""
     if x.get("care"):
         return '<p class="selfline">나의 준비가 궁금하시다면 <a class="ncheck" href="check.html?from=news-%s">웰다잉 자가진단</a>을 천천히 해보셔도 좋습니다. (약 3분)</p>' % esc(x["id"])
-    return ('<aside class="selfcta" aria-label="웰다잉 준비도 자가진단"><div>'
-            '<span class="eyebrow">3분 · 12문항 자가진단</span><strong>이번 주 소식을 읽고 난 지금, 나는 얼마나 준비되어 있을까요?</strong><p>%s</p></div>'
-            '<a class="btn btn-primary ncheck" href="check.html?from=news-%s">3분 자가진단 해보기</a></aside>' % (CHECK_DESC, esc(x["id"])))
+    return tool_set("이번 주 소식을 읽고 난 지금, 마음이 가는 것부터 해 보세요.", "news-%s" % x["id"])
 
 
 def check_cta(x, f):
     line = CHECK_LINES[f] if 0 <= f < len(CHECK_LINES) else CHECK_LINES[0]
     line, desc, button = CHECK_CUSTOM.get(x["id"], (line, CHECK_DESC, "내 웰다잉 준비도 확인하기"))
+    if not is_soft(x):
+        return tool_set(line, x["id"])
     return ('<aside class="selfcta" aria-label="웰다잉 준비도 자가진단"><div>'
             '<span class="eyebrow">3분 · 12문항 자가진단</span>'
             '<strong>%s</strong>'
