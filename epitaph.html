@@ -41,7 +41,7 @@
   .step{display:grid;grid-template-columns:1fr 2fr;gap:10px;}
   .cardbox{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--surface-2);display:grid;place-items:center;}
   .cardbox img{width:100%;height:100%;}
-  .plain{font-family:'Noto Serif KR',serif;font-size:1.2rem;line-height:1.7;text-align:center;text-wrap:balance;}
+  .plain{font-family:'Noto Serif KR',serif;font-size:1.2rem;line-height:1.7;text-align:center;text-wrap:balance;white-space:pre-line;}
   .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .acts .wide{grid-column:1/-1;}
   .panel{background:var(--surface-2);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;}
@@ -67,7 +67,7 @@
     <p class="eyebrow" id="num"></p>
     <h2 id="q" tabindex="-1"></h2>
     <div class="opts" id="opts"></div>
-    <div class="field"><label for="own" id="ownl">직접 쓰기</label><textarea id="own" rows="2" aria-describedby="err hint"></textarea><span class="small" id="hint"></span></div>
+    <div class="field" id="ownf"><label for="own" id="ownl">직접 쓰기</label><textarea id="own" rows="2" aria-describedby="err hint"></textarea><span class="small" id="hint"></span></div>
     <p class="err" id="err" aria-live="polite"></p>
     <div class="step"><button class="btn btn-ghost" id="back" type="button">이전</button><button class="btn btn-primary" id="next" type="button">다음</button></div>
   </section>
@@ -91,7 +91,7 @@
 </main>
 <footer id="site-footer"></footer>
 <script src="assets/site.js"></script>
-<script src="files/epitaph/engrave.js?v=2"></script>
+<script src="files/epitaph/engrave.js?v=3"></script>
 <script>
 DC.chrome('epitaph.html');
 (function(){
@@ -110,7 +110,7 @@ DC.chrome('epitaph.html');
     {n:"기여와 관계",t:"누군가에게 힘이 되는 데서 의미를 자주 만나는 분인가 봅니다.",a:"나는 누구에게 힘이 되고 있을까요?",e:"예: 오랜 친구에게 안부 전화하기",y:["영화 〈크리스마스 캐롤〉: 자신의 죽음을 본 구두쇠는 왜 달라졌나","s9ygpULgV0A"],b:["“패치 아담스”처럼 산다는 것","94"]},
     {n:"초월과 연결",t:"나보다 더 큰 것과 이어지는 데서 의미를 자주 만나는 분인가 봅니다.",a:"나보다 더 큰 무엇과 이어져 있을까요?",e:"예: 10분 동안 하늘 바라보기",y:["영화 〈코코〉가 말하는 ‘두 번째 죽음’","DqZxHsHf_SU"],b:["몽테뉴의 수상록과 죽음학","376"]}];
   var ETC={n:"직접 쓰기",e:"예: 오랜 친구에게 안부 전화하기",y:M[1].y,b:["죽음을 생각하면 착해진다?!","362"]};
-  var s=0,A=["","","",""],blob=null,url="",turn=0;
+  var s=0,NAME="",named=false,A=["","","",""],blob=null,url="",turn=0;
 
   function view(id){["intro","ask","done"].forEach(function(k){$(k).hidden=k!==id;});window.scrollTo(0,0);}
   function noDot(t){return t.replace(/[.\s]+$/,"");}
@@ -118,16 +118,29 @@ DC.chrome('epitaph.html');
     var a=noDot(A[0]),b=noDot(A[1]),c=A[2];
     return [b+(/때$/.test(b)?" 가장 나다웠던, ":", 그 안에서 가장 나다웠던 ")+a,a+", 여기 쉬다",a+". “"+c+"”","좋은 여행이었습니다. "+c];
   }
-  function mark(){Array.prototype.forEach.call($("opts").children,function(b){b.setAttribute("aria-pressed",b.textContent===$("own").value?"true":"false");});}
+  var NO="이름 없이 새기기",YES="이름이나 별명도 새기기";
+  function mark(){if(s===4) return;Array.prototype.forEach.call($("opts").children,function(b){b.setAttribute("aria-pressed",b.textContent===$("own").value?"true":"false");});}
+  /* 이름을 새길지 정하는 단계: 넣지 않는 것이 기본 */
+  function askName(focus){
+    view("ask"); $("num").textContent="마지막, 이름 정하기"; $("q").textContent="돌에 이름도 새길까요?";
+    $("ownl").textContent="새길 이름이나 별명"; $("own").placeholder="예: 봄비"; $("own").maxLength=10; $("own").value=NAME;
+    $("hint").textContent="10자까지 쓸 수 있습니다. 카드를 여러 사람과 나눌 때는 별명도 좋습니다.";
+    $("next").textContent="돌에 새기기"; $("err").textContent=""; $("opts").textContent="";
+    function set(v,f){named=v;$("ownf").hidden=!v;$("err").textContent="";Array.prototype.forEach.call($("opts").children,function(b){b.setAttribute("aria-pressed",(b.textContent===YES)===v?"true":"false");});if(f&&v) $("own").focus();}
+    [NO,YES].forEach(function(t){var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;b.onclick=function(){set(t===YES,true);};$("opts").appendChild(b);});
+    set(named,false); if(focus) $("q").focus({preventScroll:true});
+  }
   function ask(focus){
+    if(s===4){askName(focus);return;}
+    $("ownf").hidden=false;
     var q=Q[s],last=s===3; view("ask");
-    $("num").textContent=last?"마지막, 문장 고르기":"질문 "+(s+1)+" / 3";
+    $("num").textContent=last?"문장 고르기":"질문 "+(s+1)+" / 3";
     $("q").textContent=last?"마음에 드는 문장을 골라 내 말로 고쳐 보세요":q.q;
     $("ownl").textContent=last?"내 말로 고치기":"직접 쓰기";
     $("own").placeholder=last?"위에서 고르거나 직접 써 보세요":q.p;
     $("own").maxLength=last?48:q.m;
     $("hint").textContent=last?"30자 안팎이 가장 보기 좋습니다.":"";
-    $("next").textContent=last?"돌에 새기기":"다음";
+    $("next").textContent="다음";
     $("own").value=A[s]; $("err").textContent=""; $("opts").textContent="";
     (last?lines():q.o).forEach(function(t){var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;
       b.onclick=function(){$("own").value=t;$("err").textContent="";mark();};$("opts").appendChild(b);});
@@ -138,18 +151,18 @@ DC.chrome('epitaph.html');
     a.href=href;a.textContent=t;m.textContent=sub;a.appendChild(m);if(/^http/.test(href)){a.target="_blank";a.rel="noopener";}
     a.addEventListener("click",function(){ga("epitaph_cta",{target:cta});});li.appendChild(a);$("links").appendChild(li);}
   function finish(){
-    var text=A[3],k=kind(),r=k||ETC,me=++turn; view("done"); $("dh").focus({preventScroll:true});
+    var text=A[3],nm=named?NAME:"",k=kind(),r=k||ETC,me=++turn; view("done"); $("dh").focus({preventScroll:true});
     blob=null; $("card").hidden=true; $("wait").hidden=false; $("wait").textContent="돌에 새기고 있습니다";
-    $("plain").textContent=text; $("cmsg").textContent=""; $("msg").textContent="저장이 안 되면 카드를 길게 눌러 이미지로 저장하세요.";
+    $("plain").textContent=text+(nm?"\n"+nm:""); $("cmsg").textContent=""; $("msg").textContent="저장이 안 되면 카드를 길게 눌러 이미지로 저장하세요.";
     $("mean").hidden=!k; if(k){$("m1").textContent=k.t;$("m2").textContent=k.a;}
     $("act").placeholder=r.e; $("links").textContent="";
     link(Y+r.y[1],r.y[0],"유튜브에서 보기","youtube"); link(B+r.b[1],r.b[0],"브런치에서 읽기","brunch");
     link("thoughts.html","나의 한 줄을 다른 분들과 나누기","생각 나누기 게시판","thoughts");
     link("check.html","나는 얼마나 준비되어 있을까?","3분 웰다잉 자가진단","check");
-    ga("epitaph_complete",{meaning:r.n,edited:lines().indexOf(text)<0?"yes":"no"});
-    setTimeout(function(){Epitaph.draw(text).then(function(b){
+    ga("epitaph_complete",{meaning:r.n,edited:lines().indexOf(text)<0?"yes":"no",named:nm?"yes":"no"});
+    setTimeout(function(){Epitaph.draw(text,nm).then(function(b){
       if(me!==turn) return; blob=b; if(url) window.URL.revokeObjectURL(url); url=window.URL.createObjectURL(b);
-      $("card").src=url; $("card").alt="노을 진 언덕의 돌에 새긴 문장: "+text; $("card").hidden=false; $("wait").hidden=true;
+      $("card").src=url; $("card").alt="노을 진 언덕의 돌에 새긴 문장: "+text+(nm?", "+nm:""); $("card").hidden=false; $("wait").hidden=true;
     }).catch(function(e){if(me===turn) $("wait").textContent=e.message==="long"?"문장이 조금 깁니다. ‘문장 고치기’에서 줄여 주세요.":"카드를 만들지 못했습니다. 연결을 확인하고 다시 시도해 주세요.";});},60);
   }
   function save(){
@@ -164,12 +177,14 @@ DC.chrome('epitaph.html');
   $("start").onclick=function(){ga("epitaph_start");s=0;ask(true);};
   $("own").addEventListener("input",function(){$("err").textContent="";mark();});
   $("next").onclick=function(){
-    var v=$("own").value.replace(/\s+/g," ").trim(); if(!v){$("err").textContent="하나를 고르거나 직접 써 주세요.";return;}
-    if(s<3&&A[s]!==v) A[3]=""; A[s]=v; if(s<3){s++;ask(true);} else finish();
+    var v=$("own").value.replace(/\s+/g," ").trim();
+    if(s===4){if(named&&!v){$("err").textContent="이름이나 별명을 써 주세요.";return;} if(named) NAME=v; finish(); return;}
+    if(!v){$("err").textContent="하나를 고르거나 직접 써 주세요.";return;}
+    if(s<3&&A[s]!==v) A[3]=""; A[s]=v; s++; ask(true);
   };
-  $("back").onclick=function(){if(s===0){view("intro");return;} A[s]=$("own").value.trim(); s--; ask(true);};
+  $("back").onclick=function(){if(s===0){view("intro");return;} if(s===4) NAME=$("own").value.trim(); else A[s]=$("own").value.trim(); s--; ask(true);};
   $("edit").onclick=function(){turn++;s=3;ask(true);};
-  $("again").onclick=function(){turn++;A=["","","",""];s=0;$("act").value="";view("intro");};
+  $("again").onclick=function(){turn++;A=["","","",""];NAME="";named=false;s=0;$("act").value="";view("intro");};
   $("save").onclick=function(){ga("epitaph_save");save();};
   $("share").onclick=function(){
     if(!blob){$("msg").textContent="카드가 완성된 뒤에 눌러 주세요.";return;}
@@ -180,7 +195,7 @@ DC.chrome('epitaph.html');
     else copy(URL_,$("msg"),"이 기기에서는 바로 보낼 수 없어 주소를 복사했습니다. 이미지를 저장해 주소와 함께 보내 주세요.");
   };
   $("copy").onclick=function(){var v=$("act").value.trim();ga("epitaph_copy",{pledge:v?"yes":"no"});
-    copy("[나를 남기는 한 줄]\n"+A[3]+(v?"\n\n이번 주에 해 볼 일: "+v:"")+"\n\n"+URL_,$("cmsg"),"복사했습니다. 카카오톡 ‘나와의 채팅’에 붙여 두어도 좋습니다.");};
+    copy("[나를 남기는 한 줄]\n"+A[3]+(named?"\n"+NAME:"")+(v?"\n\n이번 주에 해 볼 일: "+v:"")+"\n\n"+URL_,$("cmsg"),"복사했습니다. 카카오톡 ‘나와의 채팅’에 붙여 두어도 좋습니다.");};
   Epitaph.load().catch(function(){});
 })();
 </script>

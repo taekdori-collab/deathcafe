@@ -12,18 +12,18 @@ var Epitaph=(function(){
     var a=EDGE[i],b=EDGE[i+1],t=Math.min(1,(y-a[0])/(b[0]-a[0]));
     return [a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
   }
-  function layout(ctx,text){
+  function layout(ctx,text,name){
     var words=[]; text.trim().split(/\s+/).forEach(function(w){while(w.length>9){words.push([w.slice(0,8),0]);w=w.slice(8);} words.push([w,1]);});
     function join(a,b){var s="";for(var i=a;i<b;i++) s+=words[i][0]+(i<b-1&&words[i][1]?" ":"");return s;}
     var best=null,first=0; /* 가장 큰 글씨를 먼저 찾되, 조금 작게 해서 쉼표·마침표에서 줄이 나뉘면 그쪽을 고름 */
     for(var fs=104;fs>=44&&(!first||fs>=first-24);fs-=3){
       ctx.font=fs+"px "+FONT;
       for(var n=1;n<=5;n++){
-        var lh=fs*(n>4?.9:.98),top=735-lh*(n-1)/2,bot=735+lh*(n-1)/2;
-        if(top-fs*.42<538||bot+fs*.45>912||n>words.length) continue;
+        var lh=fs*(n>4?.9:.98),nfs=name?Math.max(54,Math.min(68,fs*.74)):0,mid=735-nfs*.62,top=mid-lh*(n-1)/2,bot=mid+lh*(n-1)/2,ny=bot+fs*.42+nfs*.82;
+        if(top-fs*.42<538||bot+fs*.45>912||(name&&ny+nfs*.4>916)||n>words.length) continue;
         var room=[]; for(var k=0;k<n;k++){var y=top+k*lh,a=span(y-fs*.4),b=span(y+fs*.3);room.push(Math.min(a[1],b[1])-Math.max(a[0],b[0]));}
         (function go(k,from,used,cost){
-          if(k===n){if(from===words.length&&(!best||cost<best.cost)) best={fs:fs,lh:lh,top:top,lines:used,cost:cost};if(best&&!first) first=fs;return;}
+          if(k===n){if(from===words.length&&(!best||cost<best.cost)) best={fs:fs,lh:lh,top:top,lines:used,cost:cost,nfs:nfs,ny:ny,name:name};if(best&&!first) first=fs;return;}
           for(var to=from+1;to<=words.length-(n-1-k);to++){
             var s=join(from,to),w=ctx.measureText(s).width; if(w>room[k]) break;
             var r=1-w/room[k],c=r*r; if(to<words.length&&/^(때|곳|것|수|줄|적|날|일)/.test(words[to][0])) c+=.6; if(k<n-1&&/[,.!?”]$/.test(s)) c-=.15; if(k===n-1&&w<fs*1.6) c+=.4; if(/[,.!?] /.test(s)) c+=.45;
@@ -53,8 +53,10 @@ var Epitaph=(function(){
   function carve(ctx,L){
     var w=BW*2,h=BH*2,N=w*h,c=document.createElement("canvas"),x,y,i,k; c.width=w;c.height=h;
     var m=c.getContext("2d",{willReadFrequently:true});
-    m.scale(2,2);m.translate(540-X0,735-Y0);m.rotate(-.014);m.font=L.fs+"px "+FONT;m.textAlign="center";m.lineJoin="round";m.lineWidth=Math.max(2.8,L.fs*.042);m.fillStyle=m.strokeStyle="#fff";
-    L.lines.forEach(function(s,n){var yy=L.top+n*L.lh,sp=span(yy),cx=(sp[0]+sp[1])/2-540,by=yy-735+L.fs*.3;m.fillText(s,cx,by);m.strokeText(s,cx,by);});
+    m.scale(2,2);m.translate(540-X0,735-Y0);m.rotate(-.014);m.textAlign="center";m.lineJoin="round";m.fillStyle=m.strokeStyle="#fff";
+    function put(s,yy,fs){var sp=span(yy),cx=(sp[0]+sp[1])/2-540,by=yy-735+fs*.3;m.font=fs+"px "+FONT;m.lineWidth=Math.max(2.2,fs*.042);m.fillText(s,cx,by);m.strokeText(s,cx,by);}
+    L.lines.forEach(function(s,n){put(s,L.top+n*L.lh,L.fs);});
+    if(L.name) put(L.name,L.ny,L.nfs); /* 이름은 문장 아래에 작게 */
     var src=m.getImageData(0,0,w,h).data,n7=noise(w,h,7,11),n7b=noise(w,h,7,23),n22=noise(w,h,22,5),n22b=noise(w,h,22,8);
     var d=new Float32Array(N),D=1.4142;
     for(y=0;y<h;y++) for(x=0;x<w;x++){i=y*w+x;
@@ -87,11 +89,11 @@ var Epitaph=(function(){
   var bg=null;
   function load(){return bg||(bg=new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im);};im.onerror=function(){bg=null;no(new Error("bg"));};im.src="files/epitaph/stone.jpg";}));}
   /* 카드 한 장을 그려 JPG(Blob)로 돌려줌 */
-  function draw(text){
-    var f=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("80px "+FONT,text),document.fonts.load('26px "Noto Serif KR"',"데스카페 · deathcafe.co.kr")]),new Promise(function(r){setTimeout(r,6000);})]).catch(function(){}):Promise.resolve();
+  function draw(text,name){
+    var f=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load("80px "+FONT,text+(name||"")),document.fonts.load('26px "Noto Serif KR"',"데스카페 · deathcafe.co.kr")]),new Promise(function(r){setTimeout(r,6000);})]).catch(function(){}):Promise.resolve();
     return Promise.all([load(),f]).then(function(a){
       var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d",{willReadFrequently:true});
-      x.drawImage(a[0],0,0,W,H);var L=layout(x,text);if(!L) throw new Error("long");carve(x,L);
+      x.drawImage(a[0],0,0,W,H);var L=layout(x,text,name||"");if(!L) throw new Error("long");carve(x,L);
       x.font='26px "Noto Serif KR",serif';x.textAlign="center";x.fillStyle="#ffeed2";x.fillText("데스카페 · deathcafe.co.kr",540,1306);
       return new Promise(function(ok,no){c.toBlob(function(b){b?ok(b):no(new Error("blob"));},"image/jpeg",.92);});
     });
