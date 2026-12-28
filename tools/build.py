@@ -165,7 +165,7 @@ def abs_url(u):
 
 
 # ---------------------------------------------------------------- 자료실
-# 자료 하단 자가진단 안내: 분야(f)별 한 줄
+# 자료 하단 3종 세트의 제목: 분야(f)별 한 줄
 CHECK_LINES = [
     "죽음을 생각해 본 지금, 나는 삶의 마지막을 얼마나 준비하고 있을까요?",
     "떠나보냄과 슬픔을 읽고 난 지금, 내 마음의 준비는 어디쯤일까요?",
@@ -175,18 +175,16 @@ CHECK_LINES = [
 ]
 
 
-CHECK_DESC = "네 영역 점수와 오늘 가족에게 건넬 질문 하나를 알려드립니다. 답변은 저장되지 않습니다."
-# 많이 읽히는 글은 주제에 맞춘 문구를 따로 씀: 글 번호 -> (한 줄, 설명, 버튼) (2026-12-25)
+# 많이 읽히는 글은 주제에 맞춘 문구를 따로 씀 (2026-12-25)
 CHECK_CUSTOM = {
-    "lib002": ("사랑하는 사람에게 하고 싶은 말, 지금 나는 전하며 살고 있을까요?", CHECK_DESC, "3분 자가진단 해보기"),
-    "lib003": ("의향서를 쓰기 전, 내 뜻은 얼마나 정리되어 있을까요?", CHECK_DESC, "내 뜻 점검해 보기"),
-    "lib011": ("내가 바라는 돌봄과 마무리, 가족은 알고 있을까요?",
-               "생애말기 의료에 대한 내 뜻을 돌아보고, 오늘 가족에게 건넬 질문 하나를 받아 보세요. 답변은 저장되지 않습니다.",
-               "내 생각 정리해 보기"),
+    "lib002": "사랑하는 사람에게 하고 싶은 말, 지금 나는 전하며 살고 있을까요?",
+    "lib003": "의향서를 쓰기 전, 내 뜻은 얼마나 정리되어 있을까요?",
+    "lib011": "내가 바라는 돌봄과 마무리, 가족은 알고 있을까요?",
 }
 
 
-# 슬픔이 깊을 수 있는 글: 돌(묘비명)과 계획서를 권하지 않고 자가진단 안내만 둠. 본문에 109·자살이 나오는 글은 자동으로 포함
+# 슬픔이 깊을 수 있는 글: 3종 세트의 제목을 부드러운 문장으로 바꿈. 본문에 109·자살이 나오는 글은 자동으로 포함 (2026-12-28 모든 글에 3종 표시)
+SOFT_LINE = "지금 바로가 아니어도 괜찮습니다. 마음이 편안한 날, 천천히 해 보세요."
 SOFT_ITEMS = {"lib018"}
 TOOLS = [  # (통계 이름, 주소, 이름, 설명, 버튼) - library.html의 toolSet과 같은 모양
     ("check", "check.html", "웰다잉 자가진단", "나의 준비도 알아보기", "3분 진단하기"),
@@ -210,23 +208,16 @@ def tool_set(line, source):
 
 
 def news_check(x):
-    """뉴스 한 호에 한 번. 109 안내가 붙는 호(care)는 버튼 대신 한 줄 링크"""
-    if x.get("care"):
-        return '<p class="selfline">나의 준비가 궁금하시다면 <a class="ncheck" href="check.html?from=news-%s">웰다잉 자가진단</a>을 천천히 해보셔도 좋습니다. (약 3분)</p>' % esc(x["id"])
-    return tool_set("이번 주 소식을 읽고 난 지금, 마음이 가는 것부터 해 보세요.", "news-%s" % x["id"])
+    """뉴스 한 호에 한 번. 109 안내가 붙는 호(care)는 제목만 부드러운 문장으로"""
+    line = SOFT_LINE if x.get("care") else "이번 주 소식을 읽고 난 지금, 마음이 가는 것부터 해 보세요."
+    return tool_set(line, "news-%s" % x["id"])
 
 
 def check_cta(x, f):
     line = CHECK_LINES[f] if 0 <= f < len(CHECK_LINES) else CHECK_LINES[0]
-    line, desc, button = CHECK_CUSTOM.get(x["id"], (line, CHECK_DESC, "내 웰다잉 준비도 확인하기"))
-    if not is_soft(x):
-        return tool_set(line, x["id"])
-    return ('<aside class="selfcta" aria-label="웰다잉 준비도 자가진단"><div>'
-            '<span class="eyebrow">3분 · 12문항 자가진단</span>'
-            '<strong>%s</strong>'
-            '<p>%s</p></div>'
-            '<a class="btn btn-primary" id="checkCta" href="check.html?from=%s">%s</a></aside>'
-            % (esc(line), esc(desc), esc(x["id"]), esc(button)))
+    if is_soft(x):
+        line = SOFT_LINE
+    return tool_set(CHECK_CUSTOM.get(x["id"], line), x["id"])
 
 
 def site_config(key):

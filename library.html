@@ -363,9 +363,7 @@
       }).join('')+'</ol>';
       h+='<p class="note">'+esc(x.note||'기사 요약은 원문을 바탕으로 데스카페가 다시 쓴 것입니다. 정확한 내용은 원문을 확인해 주세요.')+'</p>';
       if(x.care) h+='<p class="carebox">마음이 많이 힘드시다면 혼자 견디지 마세요. <a href="tel:109">자살예방 상담전화 109</a> (24시간)</p>';
-      h+=x.care
-        ?'<p class="selfline">나의 준비가 궁금하시다면 <a class="ncheck" href="check.html?from=news-'+esc(id)+'">웰다잉 자가진단</a>을 천천히 해보셔도 좋습니다. (약 3분)</p>'
-        :toolSet('이번 주 소식을 읽고 난 지금, 마음이 가는 것부터 해 보세요.','news-'+id);
+      h+=toolSet(x.care?'지금 바로가 아니어도 괜찮습니다. 마음이 편안한 날, 천천히 해 보세요.':'이번 주 소식을 읽고 난 지금, 마음이 가는 것부터 해 보세요.','news-'+id);
       h+=channelsBox(x.related);
       h+='<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>이번 주 소식을 보고 떠오른 생각이 있으신가요?</span><a class="btn btn-ghost btn-small" href="thoughts.html">생각 나누기에 남기기</a></div>';
       var d=$('detailView'); d.innerHTML=h; d.hidden=false; $('listView').hidden=true; window.scrollTo(0,0);
