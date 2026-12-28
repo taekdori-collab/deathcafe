@@ -99,6 +99,18 @@
   @media (max-width:640px){.selfcta{grid-template-columns:1fr;}}
   .selfcta strong{display:block;font-family:'Noto Serif KR',serif;font-size:1.08rem;margin:4px 0 6px;}
   .selfcta p{margin:0;color:var(--text-soft);font-size:.92rem;}
+  /* 글 하단 '직접 해 보는 웰다잉' 3종 (tools/build.py의 tool_set) */
+  .tset{background:var(--surface-2);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px;}
+  .tset>strong{font-family:'Noto Serif KR',serif;font-size:1.12rem;line-height:1.5;margin-top:-8px;}
+  .tset .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .tset a{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;}
+  .tset a:hover{border-color:var(--accent);}
+  .tset img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;}
+  .tset a>span{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px;}
+  .tset b{font-family:'Noto Serif KR',serif;font-size:1.02rem;}
+  .tset small{font-size:.86rem;line-height:1.55;color:var(--text-soft);}
+  .tset i{font-style:normal;font-weight:700;font-size:.9rem;color:var(--accent);margin-top:4px;}
+  @media (max-width:640px){.tset{padding:16px;}.tset .g{grid-template-columns:1fr;gap:10px;}.tset a{flex-direction:row;align-items:center;}.tset img{width:104px;flex:none;aspect-ratio:1;}.tset a>span{padding:10px 14px;}}
   .selfline{margin:0;font-size:.92rem;color:var(--text-soft);}
   .selfline a{color:var(--accent);}
   .carebox{margin:0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--focus);border-radius:12px;padding:16px 18px;line-height:1.7;}
