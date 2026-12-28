@@ -26,7 +26,7 @@ var DC = (function(){
       '<div class="site-header"><div class="wrap nav"><a class="logo" href="index.html"><span class="en">Death Cafe</span><span class="ko">데스카페</span></a><nav class="site-nav" aria-label="주 메뉴">'+nav+'</nav></div></div>';
     /* 글 하단 3종 세트에서 무엇을 눌렀는지 통계에 남김 */
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-tool]');if(!a) return;
-      try{if(window.gtag) gtag('event','tool_click',{target:a.dataset.tool,item_id:(a.search||'').replace(/^\?from=/,'')});}catch(x){}});
+      try{if(window.gtag) gtag('event','tool_'+a.dataset.tool,{item_id:(a.search||'').replace(/^\?from=/,'')});}catch(x){}});
     var foot = document.getElementById('site-footer');
     if(foot) foot.innerHTML =
       '<div class="site-footer"><div class="wrap"><div class="foot"><span>© Death Cafe 데스카페 · 차준택 (Spirit Care) · '+CONFIG.EMAIL+'</span>'+

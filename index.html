@@ -171,7 +171,7 @@
 (function(){
   DC.chrome("index.html");
   var esc=DC.esc;
-  document.getElementById('tries').addEventListener('click',function(e){var a=e.target.closest('a');if(a){try{gtag('event','home_tool_click',{target:a.dataset.t});}catch(x){}}});
+  document.getElementById('tries').addEventListener('click',function(e){var a=e.target.closest('a');if(a){try{gtag('event','tool_'+a.dataset.t,{item_id:'home'});}catch(x){}}});
   DC.api("listPosts").then(function(r){
     var el=document.getElementById('voices');
     var list=(r.items||[]).filter(function(p){return p.vis==="public";}).slice(0,3);
